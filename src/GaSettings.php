@@ -22,6 +22,7 @@ final class GaSettings
         'member_property' => true,
         'signals' => false,
         'debug' => false,
+        'respect_dnt' => true,
     ];
 
     private const FILE = '/settings.json';

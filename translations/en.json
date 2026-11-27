@@ -31,5 +31,7 @@
   "nolviko.google_analytics.option_signals_help": "Off by default: needed only for cross-device and advertising reports.",
   "nolviko.google_analytics.option_debug": "Debug mode",
   "nolviko.google_analytics.option_debug_help": "Shows hits in Admin > DebugView in Google Analytics. Turn it off afterwards.",
-  "nolviko.google_analytics.save": "Save"
+  "nolviko.google_analytics.save": "Save",
+  "nolviko.google_analytics.option_respect_dnt": "Respect Do Not Track and Global Privacy Control",
+  "nolviko.google_analytics.option_respect_dnt_help": "Visitors whose browser asks not to be tracked do not load the Google tag at all."
 }

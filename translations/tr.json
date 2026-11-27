@@ -31,5 +31,7 @@
   "nolviko.google_analytics.option_signals_help": "Varsayılan olarak kapalı: yalnızca cihazlar arası ve reklam raporları için gerekir.",
   "nolviko.google_analytics.option_debug": "Hata ayıklama modu",
   "nolviko.google_analytics.option_debug_help": "İstekleri Google Analytics'te Yönetici > DebugView ekranında gösterir. İşiniz bitince kapatın.",
-  "nolviko.google_analytics.save": "Kaydet"
+  "nolviko.google_analytics.save": "Kaydet",
+  "nolviko.google_analytics.option_respect_dnt": "Do Not Track ve Global Privacy Control isteğine uy",
+  "nolviko.google_analytics.option_respect_dnt_help": "Tarayıcısı izlenmemeyi isteyen ziyaretçiler Google etiketini hiç yüklemez."
 }

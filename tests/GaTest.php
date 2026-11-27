@@ -23,14 +23,26 @@ final class GaTest extends TestCase
 
     public function testTagCarriesNonceAndEscapedConfig(): void
     {
-        $html = GaTag::render(['measurement_id' => 'G-ABC1234'] + GaSettings::DEFAULTS, 'n0"nce', 'guest', '/')
-            ->html;
+        $settings = ['measurement_id' => 'G-ABC1234', 'respect_dnt' => false] + GaSettings::DEFAULTS;
+        $html = GaTag::render($settings, 'n0"nce', 'guest', '/')->html;
 
         self::assertStringContainsString('gtag/js?id=G-ABC1234" nonce="n0&quot;nce"', $html);
         self::assertStringContainsString('gtag(\'config\',"G-ABC1234"', $html);
         self::assertStringContainsString('"allow_google_signals":false', $html);
         self::assertStringContainsString('"visitor_type":"guest"', $html);
         self::assertStringNotContainsString('consent', $html);
+    }
+
+    public function testDoNotTrackSkipsTheTagInTheBrowser(): void
+    {
+        $html = GaTag::render(['measurement_id' => 'G-ABC1234'] + GaSettings::DEFAULTS, 'n0"nce', 'guest', '/')
+            ->html;
+
+        self::assertStringStartsWith('<script nonce="n0&quot;nce">(function(){', $html);
+        self::assertStringContainsString('globalPrivacyControl', $html);
+        self::assertStringContainsString('s.nonce="n0\u0022nce"', $html);
+        self::assertStringNotContainsString('<script async', $html);
+        self::assertStringContainsString('window.gtag=gtag', $html);
     }
 
     public function testExclusionsAndAdminArea(): void

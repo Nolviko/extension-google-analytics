@@ -34,8 +34,8 @@ final class AdminHandler implements RouteHandler
 
     private const FLASH = '_nolviko_google_analytics_notice';
 
-    private const OPTIONS = ['exclude_admins', 'exclude_members', 'member_property', 'consent_mode', 'signals',
-        'debug'];
+    private const OPTIONS = ['exclude_admins', 'exclude_members', 'respect_dnt', 'member_property', 'consent_mode',
+        'signals', 'debug'];
 
     /** @param Closure(): GaSettings $settings */
     public function __construct(

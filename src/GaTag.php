@@ -66,7 +66,18 @@ final class GaTag
         }
         $script .= "gtag('config'," . json_encode($id, self::JSON) . ',' . json_encode($config, self::JSON) . ');';
 
-        return new SafeHtml('<script async src="https://www.googletagmanager.com/gtag/js?id=' . rawurlencode($id)
+        $loader = 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode($id);
+        if ($settings['respect_dnt'] ?? true) {
+            // 1.1.0: with Do Not Track or Global Privacy Control nothing is loaded and nothing is sent to Google.
+            // The loader is added by the setup script (its host is allowed by the extension's CSP source).
+            return new SafeHtml('<script nonce="' . $attribute . '">(function(){var n=navigator;'
+                . 'if(n.globalPrivacyControl||n.doNotTrack==="1"||window.doNotTrack==="1")return;'
+                . 'var s=document.createElement("script");s.async=true;s.src=' . json_encode($loader, self::JSON)
+                . ';s.nonce=' . json_encode($nonce, self::JSON) . ';document.head.appendChild(s);' . $script
+                . 'window.gtag=gtag;})();</script>' . "\n");
+        }
+
+        return new SafeHtml('<script async src="' . htmlspecialchars($loader, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
             . '" nonce="' . $attribute . '"></script>' . "\n" . '<script nonce="' . $attribute . '">' . $script
             . '</script>' . "\n");
     }
